@@ -1,0 +1,37 @@
+# Header: lifetime IDs, scene count, active scene, elapsed remainder.
+# Each entity: scene, alive, x,y,z, vx,vy,vz, rx,ry,rz, scale, rgb.
+fn engine_world() -> array:
+  return: array(1668,0)
+
+fn engine_base(id int) -> int:
+  return: 4+(id-1)*13
+
+fn engine_exists(world array,id int) -> int:
+  if: id < 1
+    return: 0
+  if: id > world[0]
+    return: 0
+  return: world[engine_base(id)+1]
+
+fn engine_spawn(world array,scene int,x int,y int,z int) -> int:
+  if: scene < 1
+    return: 0
+  if: scene > world[1]
+    return: 0
+  if: world[0] >= 128
+    return: 0
+  set id int: world[0]+1
+  set b int: engine_base(id)
+  set world[b]: scene
+  set world[b+1]: 1
+  set world[b+2]: x
+  set world[b+3]: y
+  set world[b+4]: z
+  set world[0]: id
+  return: id
+
+fn engine_destroy(world array,id int) -> int:
+  if: engine_exists(world,id) == 0
+    return: 0
+  set world[engine_base(id)+1]: 0
+  return: 1

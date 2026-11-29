@@ -1,0 +1,29 @@
+import "../src/Engine.ow"
+import "../src/Render.ow"
+
+main:
+  if: owgfx_open(320,240,"Native ECS smoke") == 0
+    return: 1
+  set world: engine_world()
+  set names: array(17,"")
+  set a: engine_scene_add(world,names,"Red")
+  set b: engine_scene_add(world,names,"Blue")
+  set first: engine_spawn(world,a,0,0,0-2500)
+  set second: engine_spawn(world,b,0,0,0-2500)
+  call: engine_cube(world,first,500,16711680)
+  call: engine_cube(world,second,500,255)
+  if: engine_render(world,0) != 1
+    call: owgfx_close()
+    return: 1
+  if: owgfx_pixel(160,120,16711680) == 0
+    call: owgfx_close()
+    return: 1
+  call: engine_scene_activate(world,b)
+  if: engine_render(world,0) != 1
+    call: owgfx_close()
+    return: 1
+  if: owgfx_pixel(160,120,255) == 0
+    call: owgfx_close()
+    return: 1
+  call: owgfx_close()
+  print: "PASS: native ECS scene rendered with correct pixels"

@@ -6,4 +6,4 @@ dependencies:
   - name: graphics
     repository: github
     path: OW-Programing-Language/OW-Graphics
-    version: e2fcff9bfbe603918f636767156d50217d2a05c8
+    version: 51315790e33b08ef74f8e6c2a90b69ef922c5e00

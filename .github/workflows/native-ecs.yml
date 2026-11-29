@@ -37,6 +37,9 @@ jobs:
           java -jar "$jar" llvm tests/core.ow target/core.ll
           clang -fsanitize=address,undefined target/core.ll -o target/core
           ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 ./target/core
+          java -jar "$jar" llvm tests/physics.ow target/physics.ll
+          clang -fsanitize=address,undefined target/physics.ll -o target/physics
+          ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 ./target/physics
           bash ../../ow-graphics/native-aot/build.sh "$jar" tests/render.ow target/render
           xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 ./target/render
           bash ../../ow-graphics/native-aot/build.sh "$jar" examples/main.ow target/engine-demo

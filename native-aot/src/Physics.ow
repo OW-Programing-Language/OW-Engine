@@ -1,0 +1,39 @@
+import "World.ow"
+import "Components.ow"
+
+# Per entity: enabled, inverse mass (0 static), half extent, vertical remainder.
+fn physics_world() -> array:
+  return: array(516,0)
+
+fn physics_base(id int) -> int:
+  return: id*4
+
+fn physics_body(world array,physics array,id int,mass int,extent int) -> int:
+  if: engine_exists(world,id) == 0
+    return: 0
+  if: mass < 0
+    return: 0
+  if: extent < 1
+    return: 0
+  set p: physics_base(id)
+  set physics[p]: 1
+  set physics[p+1]: mass
+  set physics[p+2]: extent
+  set physics[p+3]: 0
+  return: 1
+
+fn physics_gravity(world array,physics array,gravity int) -> int:
+  set id: 1
+  while: id <= world[0]
+    set p: physics_base(id)
+    set b: engine_base(id)
+    if: physics[p] == 1
+      if: physics[p+1] > 0
+        if: world[b+1] == 1
+          if: world[b] == world[2]
+            set delta: gravity*16+physics[p+3]
+            set whole: delta/1000
+            set world[b+6]: world[b+6]+whole
+            set physics[p+3]: delta-whole*1000
+    set id: id+1
+  return: 1

@@ -1,0 +1,18 @@
+import "World.ow"
+import "@graphics/src/native/Graphics.ow"
+
+fn engine_render(world array,rgb int) -> int:
+  if: owgfx_begin(rgb) == 0
+    return: 0-1
+  set id int: 1
+  set count int: 0
+  while: id <= world[0]
+    set b int: engine_base(id)
+    if: world[b+1] == 1
+      if: world[b] == world[2]
+        if: world[b+11] > 0
+          if: owgfx_cube(world[b+2],world[b+3],world[b+4],world[b+11],world[b+12]) == 0
+            return: 0-1
+          set count: count+1
+    set id: id+1
+  return: count

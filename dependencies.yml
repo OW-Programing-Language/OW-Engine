@@ -7,8 +7,8 @@ dependencies:
   - name: flow
     repository: github
     path: OW-Programing-Language/flOW---OW-Modular-Framework
-    version: 6d91239698e88994ac6057ea46a176fe79394acb
+    version: 6d7efd17bc6823a3faec15b93291ec7c0b673dc4
   - name: graphics
     repository: github
     path: OW-Programing-Language/OW-Graphics
-    version: 4f00a5b4da076b3062269c9861878fcb34b590e8
+    version: 51315790e33b08ef74f8e6c2a90b69ef922c5e00

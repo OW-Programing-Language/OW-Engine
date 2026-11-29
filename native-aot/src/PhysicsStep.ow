@@ -1,0 +1,28 @@
+import "Collision.ow"
+import "Simulation.ow"
+
+fn physics_step(world array,ticks array,physics array,gravity int,floor int) -> int:
+  call: physics_gravity(world,physics,gravity)
+  if: engine_step(world,ticks) == 0
+    return: 0
+  set id: 1
+  while: id <= world[0]
+    set b: engine_base(id)
+    set p: physics_base(id)
+    if: world[b+1] == 1
+      if: world[b] == world[2]
+        if: physics[p] == 1
+          if: physics[p+1] > 0
+            call: physics_floor(world,physics,id,floor)
+            set other: 1
+            while: other <= world[0]
+              set q: physics_base(other)
+              set a: engine_base(other)
+              if: physics[q] == 1
+                if: physics[q+1] == 0
+                  if: world[a+1] == 1
+                    if: world[a] == world[2]
+                      call: physics_static(world,physics,id,other)
+              set other: other+1
+    set id: id+1
+  return: 1

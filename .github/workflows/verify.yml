@@ -22,7 +22,7 @@ jobs:
         with:
           repository: OW-Programing-Language/ow-lang
           # Revision used by OW Graphics' working headless CI.
-          ref: e249975a4f835e7ad5378cf7f3633e059d8396b4
+          ref: b1a5078e4a8fa6ca8837dcb3411974b834c68667
           path: ow-lang
 
       - name: Set up Java
@@ -89,7 +89,7 @@ jobs:
       - name: Build OW Graphics real OpenGL native extension
         run: |
           git clone --quiet --no-checkout https://github.com/OW-Programing-Language/OW-Graphics.git ow-graphics
-          git -C ow-graphics checkout --quiet 4f00a5b4da076b3062269c9861878fcb34b590e8
+          git -C ow-graphics checkout --quiet 51315790e33b08ef74f8e6c2a90b69ef922c5e00
           mvn -B -q -f ow-graphics/native-bridge/pom.xml package dependency:copy-dependencies -DoutputDirectory=target/lib
 
       - name: Install Mesa/Xvfb software OpenGL

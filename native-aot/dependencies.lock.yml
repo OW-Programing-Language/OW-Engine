@@ -1,0 +1,7 @@
+format: 1
+dependencies:
+  - name: "graphics"
+    repository: "github"
+    path: "OW-Programing-Language/OW-Graphics"
+    version: "51315790e33b08ef74f8e6c2a90b69ef922c5e00"
+    commit: "51315790e33b08ef74f8e6c2a90b69ef922c5e00"

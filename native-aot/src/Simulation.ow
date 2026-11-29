@@ -1,0 +1,38 @@
+import "World.ow"
+
+# Preserve fractional milliworld motion with a remainder per axis.
+fn engine_integrate(world array,b int,axis int) -> int:
+  set delta int: world[b+5+axis]*16+world[b+8+axis]
+  set whole int: delta/1000
+  set world[b+2+axis]: world[b+2+axis]+whole
+  set world[b+8+axis]: delta-whole*1000
+  return: 1
+
+fn engine_step(world array,ticks array) -> int:
+  if: world[2] == 0
+    return: 0
+  set id int: 1
+  while: id <= world[0]
+    set b int: engine_base(id)
+    if: world[b+1] == 1
+      if: world[b] == world[2]
+        call: engine_integrate(world,b,0)
+        call: engine_integrate(world,b,1)
+        call: engine_integrate(world,b,2)
+    set id: id+1
+  set ticks[world[2]]: ticks[world[2]]+1
+  return: 1
+
+fn engine_update(world array,ticks array,elapsed int) -> int:
+  if: elapsed < 0
+    return: 0
+  if: elapsed > 80
+    set elapsed: 80
+  set world[3]: world[3]+elapsed
+  set steps int: 0
+  while: world[3] >= 16
+    if: engine_step(world,ticks) == 0
+      return: steps
+    set world[3]: world[3]-16
+    set steps: steps+1
+  return: steps

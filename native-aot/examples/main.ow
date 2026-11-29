@@ -1,0 +1,26 @@
+import "../src/Engine.ow"
+import "../src/Render.ow"
+
+main:
+  if: owgfx_open(800,600,"OW Engine / Native ECS") == 0
+    return: 1
+  set world: engine_world()
+  set names: array(17,"")
+  set ticks: array(17,0)
+  set scene: engine_scene_add(world,names,"Demo")
+  set a: engine_spawn(world,scene,0-500,0,0-2400)
+  set b: engine_spawn(world,scene,500,0,0-3200)
+  call: engine_cube(world,a,400,3046784)
+  call: engine_cube(world,b,600,3390888)
+  call: engine_velocity(world,a,125,0,0)
+  while: owgfx_poll() == 1
+    call: engine_update(world,ticks,owgfx_frame_ms())
+    if: world[engine_base(a)+2] > 600
+      call: engine_velocity(world,a,0-125,0,0)
+    if: world[engine_base(a)+2] < 0-600
+      call: engine_velocity(world,a,125,0,0)
+    if: engine_render(world,527380) < 0
+      call: owgfx_close()
+      return: 1
+    call: owgfx_present()
+  call: owgfx_close()

@@ -1,0 +1,34 @@
+import "../src/Engine.ow"
+import "../src/PhysicsStep.ow"
+
+main:
+  set world: engine_world()
+  set names: array(17,"")
+  set ticks: array(17,0)
+  set p: physics_world()
+  set scene: engine_scene_add(world,names,"Physics")
+  set other: engine_scene_add(world,names,"Other")
+  set a: engine_spawn(world,scene,0,1800,0)
+  set platform: engine_spawn(world,scene,0,500,0)
+  set hidden: engine_spawn(world,other,0,1800,0)
+  call: physics_body(world,p,a,1,100)
+  call: physics_body(world,p,platform,0,200)
+  call: physics_body(world,p,hidden,1,100)
+  set i: 0
+  while: i < 100
+    call: physics_step(world,ticks,p,0-9800,0)
+    set i: i+1
+  if: world[engine_base(a)+3] != 800
+    return: 1
+  if: world[engine_base(a)+6] != 0
+    return: 1
+  if: world[engine_base(hidden)+3] != 1800
+    return: 1
+  call: engine_destroy(world,platform)
+  set i: 0
+  while: i < 100
+    call: physics_step(world,ticks,p,0-9800,0)
+    set i: i+1
+  if: world[engine_base(a)+3] != 100
+    return: 1
+  print: "PASS: gravity, static platforms, floor and scene isolation"

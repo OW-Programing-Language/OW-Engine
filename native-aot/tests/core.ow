@@ -1,0 +1,42 @@
+import "../src/Engine.ow"
+
+main:
+  set world: engine_world()
+  set names: array(17,"")
+  set ticks: array(17,0)
+  set a: engine_scene_add(world,names,"World")
+  set b: engine_scene_add(world,names,"Other")
+  if: a != 1
+    return: 1
+  if: b != 2
+    return: 1
+  if: engine_scene_add(world,names,"World") != 0
+    return: 1
+  set first: engine_spawn(world,a,0,0,0)
+  set second: engine_spawn(world,b,0,0,0)
+  call: engine_velocity(world,first,125,0,0)
+  call: engine_velocity(world,second,125,0,0)
+  if: engine_update(world,ticks,8) != 0
+    return: 1
+  if: engine_update(world,ticks,8) != 1
+    return: 1
+  if: world[engine_base(first)+2] != 2
+    return: 1
+  if: world[engine_base(second)+2] != 0
+    return: 1
+  call: engine_scene_activate(world,b)
+  if: engine_update(world,ticks,1000) != 5
+    return: 1
+  if: world[engine_base(second)+2] != 10
+    return: 1
+  if: ticks[a] != 1
+    return: 1
+  if: ticks[b] != 5
+    return: 1
+  call: engine_destroy(world,second)
+  if: engine_exists(world,second) != 0
+    return: 1
+  call: engine_update(world,ticks,16)
+  if: world[engine_base(second)+2] != 10
+    return: 1
+  print: "PASS: native ECS, scene isolation and fixed timestep"
